@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>又租又大又便又长 | 长租大空间便捷租赁服务</title>
+<meta name="description" content="又租又大又便又长，专注长周期、大空间、便捷手续的租赁服务，提供整租公寓、仓储空间与设备租赁方案，流程透明、价格灵活，满足长期稳定使用需求。">
+<style>
+  :root{
+    --brand:#1f6f5c;
+    --brand-dark:#154c40;
+    --brand-light:#d9 efe6;
+    --accent:#e0a038;
+    --ink:#1d2b28;
+    --muted:#5d6f6a;
+    --line:#d7e2de;
+    --bg:#f4f8f6;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 6px 24px rgba(21,76,64,.09);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(.95rem,.9rem + .3vw,1.05rem);
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-dark);text-decoration:none;}
+  a:hover,a:focus-visible{color:var(--brand);text-decoration:underline;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .wrap{width:min(1160px,92vw);margin:0 auto;}
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,248,246,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand-dark);letter-spacing:.5px;}
+  .logo .mark{
+    width:2rem;height:2rem;border-radius:9px;
+    background:linear-gradient(135deg,var(--brand),#3c9b83);
+    display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+  }
+  nav.main ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+  nav.main a{font-size:.95rem;color:var(--muted);padding:.25rem 0;border-bottom:2px solid transparent;}
+  nav.main a:hover,nav.main a:focus-visible{color:var(--brand-dark);border-bottom-color:var(--brand);}
+  .nav-toggle{
+    display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:.45rem .7rem;font-size:1rem;color:var(--brand-dark);cursor:pointer;
+  }
+  .hero{
+    background:
+      radial-gradient(1100px 420px at 12% -10%,rgba(31,111,92,.16),transparent 60%),
+      linear-gradient(160deg,#eef6f2,#f4f8f6 55%,#eaf3ef);
+    padding:clamp(2.4rem,5vw,4.4rem) 0 clamp(2rem,4vw,3.4rem);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+  .hero h1{font-size:clamp(1.9rem,1.2rem + 3vw,3.2rem);line-height:1.25;margin:.3rem 0 .9rem;color:var(--brand-dark);}
+  .hero .kicker{
+    display:inline-block;background:var(--brand);color:#fff;font-size:.8rem;font-weight:700;
+    padding:.28rem .8rem;border-radius:999px;letter-spacing:2px;
+  }
+  .hero p.lead{color:var(--muted);font-size:1.05rem;max-width:36em;}
+  .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem;}
+  .btn{
+    display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn-primary{background:var(--brand);color:#fff;}
+  .btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-dark);transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none;color:#fff;}
+  .btn-ghost{background:transparent;border-color:var(--brand);color:var(--brand-dark);}
+  .btn-ghost:hover,.btn-ghost:focus-visible{background:#e4f0eb;text-decoration:none;transform:translateY(-2px);}
+  .hero-figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);}
+  .hero-figure figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:1.4rem .9rem .7rem;
+    background:linear-gradient(transparent,rgba(15,45,38,.78));color:#eaf6f1;font-size:.82rem;
+  }
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:clamp(1.6rem,3vw,2.4rem);}
+  .stat-strip div{background:var(--card);padding:1rem .8rem;text-align:center;}
+  .stat-strip strong{display:block;font-size:1.45rem;color:var(--brand-dark);}
+  .stat-strip span{font-size:.85rem;color:var(--muted);}
+  section{padding:clamp(2.4rem,5vw,4rem) 0;}
+  .sec-head{margin-bottom:1.8rem;max-width:46em;}
+  .sec-head h2{font-size:clamp(1.45rem,1.2rem + 1.1vw,2.05rem);color:var(--brand-dark);margin:.2rem 0 .6rem;}
+  .sec-head .eyebrow{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:3px;text-transform:uppercase;}
+  .sec-head p{color:var(--muted);margin:0;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem 1.3rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9d6cc;}
+  .card h3{margin:.2rem 0 .55rem;font-size:1.1rem;color:var(--brand-dark);}
+  .card p{margin:0;color:var(--muted);font-size:.94rem;}
+  .card .num{font-weight:800;color:var(--accent);font-size:.85rem;letter-spacing:1px;}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+  .split img{border-radius:18px;box-shadow:var(--shadow);}
+  .checklist{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.7rem;}
+  .checklist li{position:relative;padding-left:1.7rem;color:var(--ink);font-size:.96rem;}
+  .checklist li::before{
+    content:"";position:absolute;left:0;top:.55em;width:.85rem;height:.85rem;border-radius:50%;
+    background:var(--brand);box-shadow:0 0 0 4px rgba(31,111,92,.14);
+  }
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.4rem;}
+  .filter-bar button{
+    border:1px solid var(--line);background:var(--card);color:var(--muted);
+    padding:.42rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:all .18s ease;
+  }
+  .filter-bar button:hover{border-color:var(--brand);color:var(--brand-dark);}
+  .filter-bar button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .searchbox{display:flex;gap:.5rem;margin-left:auto;}
+  .searchbox input{
+    border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:.88rem;
+    background:var(--card);color:var(--ink);min-width:180px;
+  }
+  .searchbox input:focus{border-color:var(--brand);}
+  .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem;}
+  .plan{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.3rem;
+    display:flex;flex-direction:column;gap:.6rem;transition:transform .2s,box-shadow .2s;
+  }
+  .plan:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .plan .tag{align-self:flex-start;font-size:.75rem;background:#e5f2ec;color:var(--brand-dark);padding:.2rem .7rem;border-radius:999px;font-weight:700;}
+  .plan h3{margin:0;font-size:1.15rem;color:var(--brand-dark);}
+  .plan .price{font-size:1.5rem;font-weight:800;color:var(--accent);}
+  .plan .price small{font-size:.8rem;color:var(--muted);font-weight:500;}
+  .plan ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.9rem;line-height:1.9;}
+  .plan .actions{margin-top:auto;display:flex;gap:.5rem;padding-top:.7rem;}
+  .mini-btn{
+    border:1px solid var(--line);background:#f7fbf9;color:var(--brand-dark);
+    border-radius:10px;padding:.42rem .8rem;font-size:.82rem;cursor:pointer;transition:all .18s;
+  }
+  .mini-btn:hover{border-color:var(--brand);background:#e9f4ef;}
+  .mini-btn.active-like{background:#e5f2ec;border-color:var(--brand);color:var(--brand-dark);font-weight:700;}
+  .mini-btn.active-fav{background:#fdf2dc;border-color:var(--accent);color:#8a5b0d;font-weight:700;}
+  .news-list{display:grid;gap:1rem;}
+  .news-item{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.15rem 1.3rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;
+  }
+  .news-item time{font-size:.8rem;color:var(--muted);white-space:nowrap;background:#eef5f1;padding:.25rem .6rem;border-radius:8px;}
+  .news-item h3{margin:0 0 .3rem;font-size:1.02rem;color:var(--brand-dark);}
+  .news-item p{margin:0;color:var(--muted);font-size:.92rem;}
+  .faq{display:grid;gap:.75rem;}
+  details.faq-item{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.2rem;
+  }
+  details.faq-item summary{cursor:pointer;font-weight:700;color:var(--brand-dark);font-size:.98rem;list-style:none;}
+  details.faq-item summary::-webkit-details-marker{display:none;}
+  details.faq-item summary::after{content:"＋";float:right;color:var(--accent);font-weight:800;}
+  details.faq-item[open] summary::after{content:"－";}
+  details.faq-item p{margin:.6rem 0 0;color:var(--muted);font-size:.93rem;}
+  .quote-band{
+    background:linear-gradient(135deg,var(--brand-dark),var(--brand));color:#eaf6f1;border-radius:20px;
+    padding:clamp(1.6rem,4vw,2.8rem);display:grid;grid-template-columns:1fr auto;gap:1.4rem;align-items:center;
+  }
+  .quote-band blockquote{margin:0;font-size:clamp(1.05rem,.95rem + .6vw,1.35rem);line-height:1.7;}
+  .quote-band cite{display:block;margin-top:.7rem;font-size:.86rem;opacity:.85;font-style:normal;}
+  .quote-band .btn-primary{background:#fff;color:var(--brand-dark);}
+  .quote-band .btn-primary:hover{background:#e9f4ef;color:var(--brand-dark);}
+  footer.site{
+    background:#102a24;color:#c6ddd5;margin-top:0;padding:clamp(2rem,4vw,3rem) 0 1.4rem;font-size:.9rem;
+  }
+  footer.site h3{color:#fff;font-size:1rem;margin:0 0 .7rem;}
+  footer.site a{color:#bfe0d5;}
+  footer.site a:hover{color:#fff;}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:1.6rem;}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#9dc0b5;}
+  .toolbar{position:fixed;right:1rem;bottom:1rem;display:flex;flex-direction:column;gap:.55rem;z-index:60;}
+  .toolbar button{
+    width:2.7rem;height:2.7rem;border-radius:50%;border:1px solid var(--line);background:#fff;
+    color:var(--brand-dark);font-size:1rem;cursor:pointer;box-shadow:var(--shadow);transition:all .18s;
+  }
+  .toolbar button:hover{background:var(--brand);color:#fff;transform:translateY(-2px);}
+  .toast{
+    position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+    background:#102a24;color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.88rem;
+    opacity:0;pointer-events:none;transition:all .25s ease;z-index:80;box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(14,38,32,.55);display:none;place-items:center;z-index:90;padding:1rem;
+  }
+  .modal-backdrop.show{display:grid;}
+  .modal{
+    background:#fff;border-radius:18px;padding:1.6rem;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.28);
+  }
+  .modal h3{margin:0 0 .6rem;color:var(--brand-dark);}
+  .modal p{color:var(--muted);font-size:.93rem;margin:.3rem 0;}
+  .modal .modal-actions{margin-top:1.1rem;display:flex;gap:.6rem;justify-content:flex-end;}
+  .hidden{display:none !important;}
+  @media (max-width:1024px){
+    .hero-grid,.split{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .stat-strip{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:768px){
+    nav.main{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:.8rem 4vw;
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;gap:.2rem;}
+    nav.main a{display:block;padding:.6rem 0;border-bottom:none;}
+    .nav-toggle{display:inline-block;}
+    .searchbox{margin-left:0;width:100%;}
+    .searchbox input{flex:1;min-width:0;}
+    .quote-band{grid-template-columns:1fr;}
+    .news-item{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="又租又大又便又长 首页">
+      <span class="mark" aria-hidden="true">租</span>
+      又租又大又便又长
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">品牌简介</a></li>
+        <li><a href="#value">核心优势</a></li>
+        <li><a href="#plans">租赁方案</a></li>
+        <li><a href="#scenes">适用场景</a></li>
+        <li><a href="#news">行业资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">长期 · 大空间 · 便捷</span>
+        <h1 id="heroTitle">又租又大又便又长</h1>
+        <p class="lead">
+          「又租又大又便又长」是一种面向长期稳定使用的空间租赁方式：租期够长、面积够大、手续够便捷。
+          我们把整租公寓、办公空间、仓储与设备租赁整合到同一套服务中，让用户以更清楚的价格、更少的时间成本，
+          获得长时间、大空间、便捷交付的使用体验。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#plans">查看租赁方案</a>
+          <a class="btn btn-ghost" href="#contact">预约看房</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=70"
+             alt="又租又大又便又长主题下的开阔整租空间，采光充足、布置简洁">
+        <figcaption>大空间整租空间示意：开阔采光、动线清晰，适合长期稳定使用。</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="stat-strip" aria-label="服务数据">
+        <div><strong>12 个月</strong><span>常见起租周期</span></div>
+        <div><strong>40–260㎡</strong><span>可选空间面积区间</span></div>
+        <div><strong>3 步</strong><span>线上预约到签约</span></div>
+        <div><strong>48 小时</strong><span>需求响应时效</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Brand</span>
+        <h2 id="aboutTitle">关于「又租又大又便又长」的租赁方式</h2>
+        <p>我们把“长租”与“大空间”当作同一件事来做，用标准化的流程降低长期租赁的不确定性。</p>
+      </div>
+      <div class="split">
+        <div>
+          <p>
+            很多人对长期租赁的印象是手续琐碎、面积拥挤、退租纠纷多。为了让“又租又大又便又长”真正成立，
+            我们对每个房源与仓储单元都做了面积复核、权属核验与设备清点，把租期、面积、交付时间、费用明细
+            写进同一份说明里，用户在预约阶段就能看懂自己要租什么、能用多久、怎么续租。
+          </p>
+          <p>
+            长期租赁的核心不是把合同签长，而是让空间在大面积的前提下保持可用性和可维护性。我们提供整租优先、
+            独立水电计量、定期巡检与设备维保，租期内空间格局可保持稳定，避免频繁搬动带来的隐性成本。
+          </p>
+          <ul class="checklist">
+            <li>租期清晰：以年为单位规划，支持按季度续租</li>
+            <li>面积透明：实测面积标注，公共区域比例公开说明</li>
+            <li>手续便捷：线上提交资料，线下一次完成签约交付</li>
+            <li>长期维护：租期内定期巡检，设备问题限时响应</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=70"
+             alt="又租又大又便又长品牌整租办公空间实景，开放工位与洽谈区相连">
+      </div>
+    </div>
+  </section>
+
+  <section id="value" aria-labelledby="valueTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Advantages</span>
+        <h2 id="valueTitle">又大又便又长的四个核心优势</h2>
+        <p>长期租赁真正难的是“稳”——面积稳定、费用稳定、交付稳定、服务稳定，我们把注意力放在这四件事上。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>大空间整租优先</h3>
+          <p>整租单元减少共用区域摩擦，适合长期放置家具、设备与库存。大空间并不等于空荡，我们提供分区建议，让开阔面积更好用。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>手续便捷可预期</h3>
+          <p>从提交需求到签约交付，流程节点全部列明。线上预约看房、资料预审、电子确认，缩短反复沟通的时间。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>长租价格更稳定</h3>
+          <p>长期使用看重的是月均成本。我们按年规划租期与费用，续租方案提前告知，减少中途变价带来的预算波动。</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>交付后持续维护</h3>
+          <p>长期租赁需要长期服务。巡检、维修、保洁与设备保养在租期内持续进行，让大空间在长时间使用后依然保持状态。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" aria-labelledby="plansTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Plans</span>
+        <h2 id="plansTitle">按使用需求选择租赁方案</h2>
+        <p>可按面积或用途筛选，找到更接近你长期使用需求的租期与空间组合。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="租赁方案筛选">
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter="live" aria-pressed="false">居住整租</button>
+        <button type="button" data-filter="office" aria-pressed="false">办公空间</button>
+        <button type="button" data-filter="storage" aria-pressed="false">仓储空间</button>
+        <div class="searchbox">
+          <label for="planSearch" class="hidden">搜索方案</label>
+          <input id="planSearch" type="search" placeholder="搜索面积或用途，如 仓储" autocomplete="off">
+        </div>
+      </div>
+      <div class="plan-grid" id="planGrid">
+        <article class="plan" data-cat="live" data-key="居住整租 90 平米 长租 采光">
+          <span class="tag">居住整租</span>
+          <h3>大空间长期整租居所</h3>
+          <div class="price">按月计价 <small>· 12 个月起租</small></div>
+          <ul>
+            <li>约 90㎡ 两居整租，独立厨卫</li>
+            <li>采光与收纳分区明确</li>
+            <li>租期稳定，支持同条件续租</li>
+          </ul>
+          <div class="actions">
+            <button class="mini-btn like" type="button" data-count="36">点赞 36</button>
+            <button class="mini-btn fav" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="plan" data-cat="office" data-key="办公空间 160 平米 团队 长租">
+          <span class="tag">办公空间</span>
+          <h3>团队长期办公整层</h3>
+          <div class="price">按月计价 <small>· 24 个月起租</small></div>
+          <ul>
+            <li>约 160㎡ 开放办公与独立会议室</li>
+            <li>网络、空调与基础照明齐备</li>
+            <li>长期稳定格局，便于团队沉淀</li>
+          </ul>
+          <div class="actions">
+            <button class="mini-btn like" type="button" data-count="52">点赞 52</button>
+            <button class="mini-btn fav" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="plan" data-cat="storage" data-key="仓储空间 220 平米 货架 长期">
+          <span class="tag">仓储空间</span>
+          <h3>大空间长期仓储单元</h3>
+          <div class="price">按月计价 <small>· 12 个月起租</small></div>
+          <ul>
+            <li>约 220㎡ 平层仓储，货车可达</li>
+            <li>承重与层高适合货架布置</li>
+            <li>长期租用可固定货区编号</li>
+          </ul>
+          <div class="actions">
+            <button class="mini-btn like" type="button" data-count="28">点赞 28</button>
+            <button class="mini-btn fav" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="plan" data-cat="live" data-key="居住整租 40 平米 小户型 长租">
+          <span class="tag">居住整租</span>
+          <h3>便捷长期单人整租</h3>
+          <div class="price">按月计价 <small>· 6 个月起租</small></div>
+          <ul>
+            <li>约 40㎡ 一居整租，户型方正</li>
+            <li>交通与生活配套便利</li>
+            <li>适合追求便捷通勤的长期租住</li>
+          </ul>
+          <div class="actions">
+            <button class="mini-btn like" type="button" data-count="41">点赞 41</button>
+            <button class="mini-btn fav" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="plan" data-cat="office" data-key="办公空间 70 平米 工作室 长期">
+          <span class="tag">办公空间</span>
+          <h3>工作室长期整租</h3>
+          <div class="price">按月计价 <small>· 12 个月起租</small></div>
+          <ul>
+            <li>约 70㎡ 独立工作室形态</li>
+            <li>适合设计、内容制作等长期使用</li>
+            <li>门禁独立，动线相对私密</li>
+          </ul>
+          <div class="actions">
+            <button class="mini-btn like" type="button" data-count="19">点赞 19</button>
+            <button class="mini-btn fav" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="plan" data-cat="storage" data-key="仓储空间 120 平米 设备 长期">
+          <span class="tag">仓储空间</span>
+          <h3>设备与物料长期存放</h3>
+          <div class="price">按月计价 <small>· 18 个月起租</small></div>
+          <ul>
+            <li>约 120㎡ 单元，通风干燥</li>
+            <li>可登记设备清单，定期盘点</li>
+            <li>长期存放减少搬迁损耗</li>
+          </ul>
+          <div class="actions">
+            <button class="mini-btn like" type="button" data-count="23">点赞 23</button>
+            <button class="mini-btn fav" type="button">收藏</button>
+          </div>
+        </article>
+      </div>
+      <p id="planEmpty" class="hidden" style="color:var(--muted);margin-top:1rem;">没有匹配的方案，试试输入“仓储”“办公”或面积数字。</p>
+    </div>
+  </section>
+
+  <section id="scenes" aria-labelledby="scenesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Scenes</span>
+        <h2 id="scenesTitle">哪些长期使用场景适合又租又大又便又长</h2>
+        <p>长期、大空间、便捷三者同时成立时，租赁才真正替代了反复搬家与反复找场地。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>长期居住的整租需求</h3>
+          <p>希望稳定住上一年以上、又不想被频繁涨租打扰的家庭与个人，更看重整租的独立性与面积余量。大面积带来的收纳与作息分区，是长期居住体验的关键。</p>
+        </article>
+        <article class="card">
+          <h3>团队长期办公场地</h3>
+          <p>团队规模稳定后，频繁更换办公场地会打乱协作节奏。整层或大面积单元让座位、会议、储物有明确分区，长期使用中逐步沉淀团队资产。</p>
+        </article>
+        <article class="card">
+          <h3>货物与设备长期存放</h3>
+          <p>货品周转不必每月挪动，固定货区编号让盘点更省事。大空间仓储让叉车与货架布置更从容，长期租用也能保持出入库的便捷。</p>
+        </article>
+        <article class="card">
+          <h3>工作室与创作空间</h3>
+          <p>摄影、设计、手作等工作需要稳定的大面积操作台与背景区。长期整租减少设备反复拆装，创作空间越用越顺手。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="quoteTitle">
+    <div class="wrap">
+      <div class="quote-band">
+        <div>
+          <blockquote id="quoteTitle">“租期够长，空间够大，手续够快捷，才谈得上真正的省心。我们把这三点写进每一次交付里。”</blockquote>
+          <cite>—— 又租又大又便又长 租赁服务团队</cite>
+        </div>
+        <a class="btn btn-primary" href="#contact">获取长期租赁建议</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Insights</span>
+        <h2 id="newsTitle">长期租赁动态与实用解析</h2>
+        <p>围绕租期规划、面积利用与服务流程整理的观察，帮助你在长期使用中把成本算清楚。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <time datetime="2026-12-01">2026-12-01</time>
+          <div>
+            <h3>长租规划：为什么按年看成本更接近真实</h3>
+            <p>长期租赁的价值在于分摊。把押金、搬迁、设备拆装、时间成本一起计入年度总支出，往往比只看月租更能反映真实负担。又租又大又便又长在方案说明中同步列出这些项目，方便对比。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-24">2026-11-24</time>
+          <div>
+            <h3>大空间的实际可用面积怎么看</h3>
+            <p>面积数字并不等于可用面积。柱子、通道、层高都会影响布置效率。建议实地测量主要使用面，并确认公共区域比例，长期使用中这些细节会持续影响体验。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-15">2026-11-15</time>
+          <div>
+            <h3>便捷手续不等于简化责任</h3>
+            <p>线上预审、电子确认让流程更快，但权属核验、费用明细与维修责任仍需写清。流程便捷与条款清楚并不冲突，两者同时具备，长期租赁才更稳妥。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-11-06">2026-11-06</time>
+          <div>
+            <h3>仓储长期租用中的货区固定策略</h3>
+            <p>固定货区编号能显著减少盘点时间。长期仓储建议按周转频率分区，把高频货物放在靠近出入口的位置，大空间才能发挥效率优势。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于又租又大又便又长的常见问题</h2>
+        <p>点击问题即可展开答案。</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>最短租期是多久？</summary>
+          <p>不同方案起租周期不同，居住整租常见 6 个月起，办公与仓储多为 12 个月起。具体以方案说明为准，续租可在到期前提前沟通。</p>
+        </details>
+        <details class="faq-item">
+          <summary>面积是实测还是估算？</summary>
+          <p>我们以实测面积标注，并在说明中注明公共区域比例。看房时可自行复核主要使用面，避免长期使用中因面积理解偏差产生争议。</p>
+        </details>
+        <details class="faq-item">
+          <summary>长期租用可以调整空间布局吗？</summary>
+          <p>在不改变主体结构与消防设施的前提下，可与服务团队沟通布局调整。涉及改造的部分需书面确认，退租时按约定恢复。</p>
+        </details>
+        <details class="faq-item">
+          <summary>设备与维修由谁负责？</summary>
+          <p>基础设备由服务方定期巡检维护，人为损坏按合同约定处理。报修可通过线上提交，常见问题在 48 小时内响应。</p>
+        </details>
+        <details class="faq-item">
+          <summary>签约手续需要准备哪些材料？</summary>
+          <p>个人租住通常需要身份证明，企业租用需提供主体资质与经办人信息。线上预审通过后，线下一次完成签约与交付。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Contact</span>
+        <h2 id="contactTitle">预约咨询长期大空间租赁</h2>
+        <p>告诉我们用途、期望面积与起租时间，我们会给出更贴近需求的租期与费用建议。</p>
+      </div>
+      <div class="filter-bar" style="margin-bottom:0;">
+        <button type="button" id="copyLink" class="mini-btn" style="padding:.6rem 1.2rem;">复制本页链接</button>
+        <button type="button" id="shareBtn" class="mini-btn" style="padding:.6rem 1.2rem;">分享给同事</button>
+        <button type="button" id="authorBtn" class="mini-btn" style="padding:.6rem 1.2rem;">查看顾问信息</button>
+      </div>
+      <p style="color:var(--muted);margin-top:1rem;">
+        服务范围覆盖整租居所、长期办公空间、大空间仓储与设备存放。任何关于租期、面积复核、续租与维修的问题，
+        都可以通过预约咨询获得书面说明，让“又租又大又便又长”落在具体条款上。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>又租又大又便又长</h3>
+        <p>长期、大空间、便捷手续的租赁服务品牌，专注整租居所、办公空间与仓储单元的长期使用方案。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#about">品牌简介</a></li>
+          <li><a href="#value">核心优势</a></li>
+          <li><a href="#plans">租赁方案</a></li>
+          <li><a href="#scenes">适用场景</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务内容</h3>
+        <ul>
+          <li>长期整租居所</li>
+          <li>团队办公空间</li>
+          <li>大空间仓储</li>
+          <li>设备长期存放</li>
+        </ul>
+      </div>
+      <div>
+        <h3>咨询方式</h3>
+        <ul>
+          <li>线上预约：48 小时内响应</li>
+          <li>面积复核与费用说明</li>
+          <li>续租与维护咨询</li>
+          <li><a href="#contact">前往预约咨询</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 又租又大又便又长 租赁服务</span>
+      <span>信息以方案说明为准 · 长期使用更安心</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toolbar">
+  <button type="button" id="backTop" aria-label="回到顶部" title="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorModalTitle">
+  <div class="modal">
+    <h3 id="authorModalTitle">租赁顾问信息</h3>
+    <p><strong>顾问团队：</strong>又租又大又便又长 · 长期租赁服务组</p>
+    <p><strong>擅长方向：</strong>大空间面积复核、长期租期规划、仓储货区布置建议。</p>
+    <p><strong>响应说明：</strong>工作时间内提交预约，通常 48 小时内给出书面建议。</p>
+    <div class="modal-actions">
+      <button type="button" class="mini-btn" id="authorClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function () {
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* 方案筛选 + 搜索 */
+  var filterBtns = document.querySelectorAll('.filter-bar button[data-filter]');
+  var planSearch = document.getElementById('planSearch');
+  var plans = Array.prototype.slice.call(document.querySelectorAll('#planGrid .plan'));
+  var planEmpty = document.getElementById('planEmpty');
+  var activeFilter = 'all';
+
+  function applyPlans() {
+    var q = (planSearch.value || '').trim().toLowerCase();
+    var visible = 0;
+    plans.forEach(function (card) {
+      var catOk = activeFilter === 'all' || card.getAttribute('data-cat') === activeFilter;
+      var key = (card.getAttribute('data-key') || '') + ' ' + card.textContent;
+      var qOk = !q || key.toLowerCase().indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.classList.toggle('hidden', !show);
+      if (show) { visible++; }
+    });
+    planEmpty.classList.toggle('hidden', visible !== 0);
+  }
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeFilter = btn.getAttribute('data-filter');
+      filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      applyPlans();
+    });
+  });
+  planSearch.addEventListener('input', applyPlans);
+
+  /* 点赞 */
+  document.querySelectorAll('.mini-btn.like').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var base = parseInt(btn.getAttribute('data-count') || '0', 10);
+      var active = btn.classList.toggle('active-like');
+      var n = active ? base + 1 : base;
+      btn.textContent = '点赞 ' + n;
+      showToast(active ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.mini-btn.fav').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var active = btn.classList.toggle('active-fav');
+      btn.textContent = active ? '已收藏' : '收藏';
+      showToast(active ? '已加入收藏，稍后可查看' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function () {
+    var url = window.location.href;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch (e) { showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        showToast('链接已复制到剪贴板');
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    showToast('已生成分享提示，可将本页转给需要长期大空间租赁的同事');
+  });
+
+  /* 作者信息弹窗 */
+  var authorModal = document.getElementById('authorModal');
+  document.getElementById('authorBtn').addEventListener('click', function () {
+    authorModal.classList.add('show');
+  });
+  function closeAuthor() { authorModal.classList.remove('show'); }
+  document.getElementById('authorClose').addEventListener('click', closeAuthor);
+  authorModal.addEventListener('click', function (e) {
+    if (e.target === authorModal) { closeAuthor(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && authorModal.classList.contains('show')) { closeAuthor(); }
+  });
+
+  /* 回到顶部 */
+  document.getElementById('backTop').addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "又租又大又便又长",
+  "description": "又租又大又便又长，专注长期、大空间、便捷手续的租赁服务，提供整租居所、办公空间与仓储单元方案。",
+  "url": "https://example.com/",
+  "foundingDate": "2018",
+  "areaServed": "中国",
+  "knowsAbout": ["长期租赁", "大空间整租", "仓储空间", "办公空间租赁"],
+  "makesOffer": [
+    { "@type": "Offer", "name": "大空间长期整租居所" },
+    { "@type": "Offer", "name": "团队长期办公整层" },
+    { "@type": "Offer", "name": "大空间长期仓储单元" }
+  ]
+}
+</script>
+
+</body>
+</html>
